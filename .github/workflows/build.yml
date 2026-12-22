@@ -126,7 +126,9 @@ jobs:
           EOF
       - name: Build APK
         run: |
-          cd /tmp && curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip && unzip -q gradle.zip && /tmp/gradle-8.7/bin/gradle assembleDebug
+                             curl -L -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.7/bin/gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
